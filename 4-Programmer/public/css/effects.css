@@ -1,0 +1,105 @@
+/* effects.css — hover, scrolling & interaksi. Hanya MENAMBAH efek; tampilan dasar tidak diubah. */
+html{scroll-behavior:smooth}[id]{scroll-margin-top:88px}
+:focus-visible{outline:2px solid var(--red,#c92b36);outline-offset:3px}
+
+/* ---------- Scroll: header, progress bar, back-to-top, reveal ---------- */
+.hdr{position:sticky;top:0;z-index:50;transition:box-shadow .3s ease}
+.hdr.scrolled{box-shadow:0 10px 28px rgba(99,21,27,.38)}
+#progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:#fecdd3;z-index:60;pointer-events:none}
+#to-top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:#c92b36;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 10px 22px rgba(201,43,54,.35);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .3s,transform .3s,visibility .3s,background-color .2s;z-index:55}
+#to-top.show{opacity:1;visibility:visible;transform:none}#to-top:hover{background:#991b1b;transform:translateY(-3px)}
+.hero{background-position:center calc(50% + var(--py,0px))}
+.js .rv{opacity:0;translate:0 28px;transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),translate .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),scale .7s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .rv.l{translate:-34px 0}.js .rv.r{translate:34px 0}.js .rv.z{translate:0 0;scale:.94}
+.js .rv.in{opacity:1;translate:0 0;scale:1}
+
+/* ---------- Tombol & tautan ---------- */
+.btn,.ab,.btn-admin{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rp .6s ease-out;pointer-events:none}
+.btn.ghost .ripple,.btn-admin .ripple,.ab:not(.p) .ripple{background:rgba(201,43,54,.16)}
+@keyframes rp{to{transform:scale(2.4);opacity:0}}
+
+/* ---------- Kartu laptop: konten tambahan (tersembunyi sampai hover) ---------- */
+.grid3{align-items:start}
+.kartu{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.kartu .spek{display:block;margin:0 7px;max-height:0;opacity:0;overflow:hidden;font-size:11px;color:var(--mut);transition:max-height .35s ease,opacity .3s ease}
+.kartu .harga{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kartu .sewa{display:inline-flex;gap:6px;align-items:center;background:var(--red);color:#fff;font-size:12px;font-weight:600;padding:6px 14px;border-radius:8px;margin:0 7px 8px 0;opacity:0;visibility:hidden;transform:translateX(10px);transition:opacity .3s,transform .3s,visibility .3s}
+.kartu .sewa i{transition:transform .2s}.kartu:hover .sewa i{transform:translateX(3px)}
+
+/* ---------- Langkah cara sewa: deskripsi tambahan ---------- */
+.langkah{align-items:start}
+.langkah div{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+.langkah:not(.tall) .desc{display:block;max-height:0;opacity:0;overflow:hidden;margin-top:0;font-size:11px;font-weight:400;color:var(--mut);transition:max-height .35s ease,opacity .3s ease,margin-top .3s ease}
+
+/* ---------- Efek hover (hanya perangkat yang punya kursor) ---------- */
+@media (hover:hover){
+ .nav a:not(.on)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2.5px;background:#fff;border-radius:9px;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+ .nav a:not(.on):hover{color:#fff}.nav a:not(.on):hover::after{transform:scaleX(1)}
+ .btn,.btn-admin{transition:transform .2s,box-shadow .2s,background-color .2s,color .2s,border-color .2s}
+ .btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(201,43,54,.28)}
+ .btn.wa:hover{box-shadow:0 8px 18px rgba(24,121,63,.3)}
+ .btn.ghost:hover{background:var(--rose);border-color:var(--red);color:var(--red);box-shadow:0 8px 18px rgba(15,23,42,.08)}
+ .btn:active{transform:translateY(0) scale(.98)}
+ .btn .bi-arrow-right{transition:transform .2s}.btn:hover .bi-arrow-right{transform:translateX(4px)}
+ .btn-admin:hover{background:var(--rose);transform:translateY(-1px)}
+ .sec .top a{transition:color .2s}.sec .top a:hover{color:var(--red)}
+
+ /* Referensi video: kartu laptop terangkat, spesifikasi + tombol Sewa muncul */
+ .kartu:hover,.kartu:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(201,43,54,.14);border-color:rgba(201,43,54,.32)}
+ .kartu:hover .spek,.kartu:focus-visible .spek{max-height:40px;opacity:1}
+ .kartu:hover .sewa,.kartu:focus-visible .sewa{opacity:1;visibility:visible;transform:none}
+
+ /* Referensi video: langkah terangkat, deskripsi muncul */
+ .langkah:not(.tall) div:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(201,43,54,.14);border-color:rgba(201,43,54,.35)}
+ .langkah:not(.tall) div:hover .desc{max-height:80px;opacity:1;margin-top:10px}
+ .langkah.tall div:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(201,43,54,.12)}
+
+ .prinsip div i{display:inline-block;transition:transform .3s}.prinsip div:hover i{transform:translateY(-3px) scale(1.12)}
+ .fitur>div{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+ .fitur>div:hover{transform:translateY(-6px);box-shadow:0 16px 32px rgba(201,43,54,.12);border-color:rgba(201,43,54,.3)}
+ .fitur i{transition:background-color .3s,color .3s,transform .3s}.fitur>div:hover i{background:var(--red);color:#fff;transform:scale(1.08) rotate(-4deg)}
+ .testi .roll img{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+ .testi .roll img:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 36px rgba(201,43,54,.25)}
+ .testi button{transition:transform .2s,background-color .2s,opacity .2s}.testi button:hover{opacity:1;background:var(--red-d);transform:scale(1.08)}
+ .faq details{transition:box-shadow .3s,transform .3s}.faq details:hover{box-shadow:0 10px 24px rgba(201,43,54,.12);transform:translateY(-2px)}
+ .faq summary{transition:color .2s}.faq details:hover summary{color:var(--red)}
+ .bantuan{transition:box-shadow .3s}.bantuan:hover{box-shadow:0 12px 28px rgba(201,43,54,.15)}
+ .ftr .kontak a{transition:transform .25s,box-shadow .25s,background-color .25s}
+ .ftr .kontak a:hover{transform:translateY(-4px) rotate(-6deg);box-shadow:0 10px 20px rgba(0,0,0,.25);background:#fff1f2}
+ .box,.dua .box,.profil .vis img,.tip{transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s}
+ .box:hover,.dua .box:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(201,43,54,.12);border-color:rgba(201,43,54,.3)}
+ .profil .vis img:hover{transform:scale(1.02);box-shadow:0 18px 36px rgba(201,43,54,.18)}
+ .tip:hover{transform:translateX(6px)}
+ .filter select{transition:border-color .2s,box-shadow .2s}.filter select:hover{border-color:var(--red)}
+ .detail .foto{transition:box-shadow .3s}.detail .foto:hover{box-shadow:0 16px 34px rgba(201,43,54,.15)}
+ .detail .foto img{transition:transform .5s ease}.detail .foto:hover img{transform:scale(1.04)}
+
+ /* Admin */
+ .adm .sb .mn{transition:background-color .2s,color .2s,transform .2s}.adm .sb .mn:hover:not(.on){background:var(--soft);color:var(--ink);transform:translateX(3px)}
+ .adm .sb .ln:hover,.adm .sb a.ln:hover{color:var(--r)}
+ .adm .ab{transition:transform .2s,box-shadow .2s,background-color .2s,border-color .2s}
+ .adm .ab:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(15,23,42,.1)}
+ .adm .ab.p:hover{background:#b5242e;box-shadow:0 8px 18px rgba(201,43,54,.3)}
+ .adm .tb .tr{transition:background-color .2s}.adm .tb .tr:hover{background:#fafafb}.adm .tb .tr.hl:hover{background:var(--rose)}
+ .adm .lk{display:inline-block;transition:transform .2s}.adm a.tr:hover .lk{transform:translateX(3px)}
+ .adm .th2 img{transition:transform .3s}.adm .tr:hover .th2 img{transform:scale(1.06)}
+ .adm .pn,.adm .bx{transition:box-shadow .25s,transform .25s,border-color .25s}
+ .adm .pn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,23,42,.08)}.adm .bx:hover{box-shadow:0 8px 22px rgba(15,23,42,.06)}
+ .adm .pg{transition:background-color .2s,color .2s}.adm .pg:hover{background:var(--r);color:#fff}
+}
+.adm .in,.adm .sel{transition:border-color .2s,box-shadow .2s}
+.adm .in:hover,.adm .sel:hover{border-color:#d2d2d9}
+.adm .in:focus,.adm .sel:focus{outline:0;border-color:var(--r);box-shadow:0 0 0 3px rgba(201,43,54,.12)}
+
+/* Layar sentuh: tidak ada hover, jadi konten tambahan ditampilkan langsung */
+@media (hover:none){
+ .kartu .spek{max-height:none;opacity:1}
+ .kartu .sewa{opacity:1;visibility:visible;transform:none}
+ .langkah:not(.tall) .desc{max-height:none;opacity:1;margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+ .js .rv{opacity:1;translate:none;scale:1}
+}
